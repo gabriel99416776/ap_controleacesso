@@ -1,0 +1,8 @@
+sc create ap_cacesso binPath= "cmd /c \"C:\xampp\htdocs\ap_controleacesso\cron\main.bat\""
+
+sc start ap_cacesso
+
+
+nssm install ap_cacesso "C:\xampp\htdocs\ap_controleacesso\cron\main.bat"
+
+net start ap_cacesso

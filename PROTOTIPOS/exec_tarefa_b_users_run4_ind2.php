@@ -1,0 +1,117 @@
+<?php
+
+$path_base = $_SERVER['DOCUMENT_ROOT'];
+
+// conecta ao bando de dados
+include($path_base.'/ap_controleacesso/bd.php');
+
+// functions intelbras
+include($path_base.'/ap_controleacesso/ibras_functions.php');
+
+$today_data = date("Y-m-d");
+$today_hora = date("H:i:s");
+
+$tstamp_ini = time();
+
+//sleep(10);
+
+// dados do leitor
+//$le_ip = "192.168.1.102";
+//$le_us = "admin";
+//$le_pw = "82558237@Sws";
+
+$le_ip = "192.168.1.108";
+$le_us = "admin";
+$le_pw = "10101993@1993";
+
+//$deleta_users = ibras_dellusers($le_ip,$le_us,$le_pw);
+//exit;
+
+// pega tarefas b
+$sql_le = " SELECT `ac_tarefas_b`.`id`, `ac_leitores`.`ip`, `ac_tarefas_b`.`leitor`, `ac_tarefas_b`.`qids`, `ac_tarefas_b`.`portaria`, `ac_tarefas_b`.`linha_inicial`, `ac_tarefas_b`.`limit_inicial`, `ac_tarefas_b`.`limit_itens`, `ac_tarefas_b`.`u_exec` FROM `ac_tarefas_b` INNER JOIN `ac_leitores` ON `ac_tarefas_b`.`leitor` = `ac_leitores`.`id`  WHERE `ac_tarefas_b`.`u_exec` = 'nao' ORDER BY `ac_tarefas_b`.`id` ASC limit 0,1; ";
+
+$exe_le = mysqli_query($con_ac, $sql_le);
+$tot_le = mysqli_num_rows($exe_le);
+
+if ($tot_le == 0) {
+echo "Nenhuma Tarefa Encontrada.";
+exit;
+}
+
+$le = 0;
+// lista todos as tarefas do servidor
+while ($data_le=mysqli_fetch_array($exe_le)) {
+$le++;
+
+// dados da tarefa
+$id_taf_b = $data_le['id'];
+$leitor = $data_le['leitor'];
+$portaria = $data_le['portaria'];
+$linha_ini = $data_le['linha_inicial'];
+$limit_ini = $data_le['limit_inicial'];
+$limit_max = $data_le['limit_itens'];
+$qids = $data_le['qids'];
+
+$ip_leitor = $data_le['ip'];
+$le_ip = $ip_leitor;
+
+echo "id_taf $id_taf_b / le $leitor / ";
+
+// AQUI SALVAR OS IDS..
+// pega 10 usuarios nao cadastrados neste leitor
+$sql_usle = " SELECT `id_server`,`nome`,`qrcode` FROM `ac_users` WHERE `id_server` IN ($qids) ";
+$exe_usle = mysqli_query($con_ac, $sql_usle);
+$tot_usle = mysqli_num_rows($exe_usle);
+
+if ( $tot_usle > 0 ) {
+
+
+$uk = 0;
+while ($data_usle=mysqli_fetch_array($exe_usle)) {
+$uk++;
+
+// dados dos usuarios
+$us_id = $data_usle['id_server'];
+$us_nome = $data_usle['nome'];
+$us_qrcode = $data_usle['nome'];
+
+echo "<p>";
+echo "u $us_id ";
+
+$insert_usuarios = ibras_addusers_ind($le_ip, $le_us, $le_pw, $us_id, $us_nome, $us_qrcode);
+//$insert_usuarios = "";
+
+echo " / RT $insert_usuarios";
+echo "<p>";
+
+//echo "aqui $us_id $us_nome <p>";
+
+} // fim do while usuarios
+
+//print_r($ar_int);
+//echo "\n";
+//echo json_encode(['UserList' => $ar_int]);
+//echo "\n";
+//$insert_usuarios = "NAO";
+
+
+//if (trim($insert_usuarios) == "OK") {
+//// update na tarefa b
+//mysqli_query($con_ac, " UPDATE `ac_tarefas_b` SET `u_exec` = 'sim' WHERE `ac_tarefas_b`.`id` = '".$id_taf_b."' ");
+//}
+
+} // fim do if achou não sincronizados
+
+
+} // fim do while
+
+$tstamp_fim = time();
+$tstamp_dif = $tstamp_fim-$tstamp_ini;
+
+echo "<p>";
+echo "T Ini $tstamp_ini <br>";
+echo "T Fim $tstamp_fim <br>";
+echo "T DIF $tstamp_dif segundos <br>";
+
+
+?>

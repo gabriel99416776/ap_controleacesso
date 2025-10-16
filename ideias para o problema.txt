@@ -1,0 +1,74 @@
+ler todos e adiciona a uma fila/lista de tarefas no banco de dados de 10 em 10
+assim varias crons podem executar quaisquer itens da fila ao mesmo tempo
+
+
+ou ler de 1000 em 1000
+
+ne verdade pode pegar a quantidade total
+exemplo
+
+pegar todos os que tiverem id maior que o ultimo adicionado na fila
+por ordem desc e limit 0,1
+
+SELECT *  FROM `ac_users` WHERE `uatt_user` > 0  
+ORDER BY `ac_users`.`id_server` DESC limit 0,1
+
+após isso adicionar as tarefas de 10 em 10 
+a partir do id inicial que se encontrava ??
+
+porem tem alguns ids que vao ser pulados e isso vai gerar consultas perdidas ( como tem acontecido na cron hoje dos jogos )
+ao mesmo tempo elas são rapidas... e nos podemos colocar o campo ... realizado sim ou nao
+
+/////////////////////////////////////////////////////////////////
+
+posso pegar a lista de ids.. e separar em arrays de 10 em 10
+usando a consulta por IN (10,11,12,13...) .. porem eu fico receoso dessa consulta ser muito demorada se o banco de dados estiver gigante
+mas nesse caso eu poderia limita de 1000 em 1000 e conseguiria resolver o problema
+
+e se eu sentir que está lento eu posso dividir as minhas crons por leitor
+colocando um limit de no máximo 5 leitores por cron assim eu só estaria processando 5000 itens por vez
+
+/////////////////////////////////////////////////////////////////
+
+#### solução
+pega o id da ultima linha
+pega o total de itens acima do id inicial
+
+criar a tarefa_a
+com
+linha inicial
+ultima linha
+total de itens
+
+update no leitor com a ultima linha após a criação da tarefa a
+
+dividir o total de itens por 10
+criar a tarefa b com o limits acima da linha inicial status "nao" para users e "nao" para fotos, cards etc executada com o id do leitor
+0,10
+11,10
+etc
+
+// pegar lista de leitores na tarefa b
+criar uma cron para executar as tarefas com pelo menos 5 leitores ? 10 leitores
+
+
+/////////////////////////////////////////////////////////////////
+
+se for por timestamp
+tbm daria pra aplicar ???
+acredito que nao.. porque eu nao teria a lista de ids pra poder separar de 10 em 10.. como eu iria separar de 10 em 10 ???
+
+
+// aqui
+nao usar select *
+
+
+
+
+
+
+
+
+
+
+

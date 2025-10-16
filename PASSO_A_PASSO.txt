@@ -1,0 +1,29 @@
+// LIBERAR QR CODE UNSECURE
+
+// RODAR GET DADOS
+
+1 - limpar todas as tabelas ( menos a eventos e a leitores )
+limpatudo.php
+
+2 - pega portarias
+ev_portaria.php ( pega portarias e cria tarefa l )
+ev_setor.php ( pega setor )
+
+3 - pega usuarios e cria tarefas l
+ev_getlotes_fac.php ( pega ingressos )
+
+///////////////////////////////////////////////////////
+
+4 - CADASTRAR E LIMPAR OS LEITORES
+
+// RODAR TAREFAS A ( depois de cadastrar os leitores )
+
+5 - cria as tarefas a _ para capturar os usuarios na b
+
+getdados_ev.php ( cria as tarefas a )
+
+exec_tarefa_a.php ( cria as tarefas b )
+
+idusers_tafb ( coloca ids na tarefa b )
+
+//// RODA AS CRONS
